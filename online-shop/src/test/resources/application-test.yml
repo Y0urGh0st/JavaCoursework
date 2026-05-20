@@ -1,0 +1,20 @@
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          jwk-set-uri: http://localhost:9999/mock-jwks
+
+keycloak:
+  server-url: http://localhost:8888
+  admin-realm: master
+  target-realm: online-shop
+  admin-client-id: admin-cli
+  admin-username: admin
+  admin-password: admin12345
+  default-role: register_user

@@ -1,0 +1,21 @@
+services:
+  app:
+    build: .
+    container_name: online-shop-app
+    environment:
+      SPRING_DATASOURCE_URL: "jdbc:sqlserver://host.docker.internal:1433;databaseName=shopdb;encrypt=true;trustServerCertificate=true"
+      SPRING_DATASOURCE_USERNAME: "shop_user"
+      SPRING_DATASOURCE_PASSWORD: "12345"
+      SPRING_JPA_HIBERNATE_DDL_AUTO: "validate"
+
+      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI: "http://host.docker.internal:8888/realms/online-shop"
+
+      KEYCLOAK_SERVER_URL: "http://host.docker.internal:8888"
+      KEYCLOAK_ADMIN_REALM: "master"
+      KEYCLOAK_TARGET_REALM: "online-shop"
+      KEYCLOAK_ADMIN_CLIENT_ID: "admin-cli"
+      KEYCLOAK_ADMIN_USERNAME: "admin"
+      KEYCLOAK_ADMIN_PASSWORD: "admin12345"
+      KEYCLOAK_DEFAULT_ROLE: "register_user"
+    ports:
+      - "8080:8080"

@@ -1,0 +1,45 @@
+spring:
+  application:
+    name: online-shop
+
+  datasource:
+    url: jdbc:sqlserver://localhost:1433;databaseName=shopdb_;encrypt=true;trustServerCertificate=true
+    username: shop_user
+    password: 12345
+    driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
+
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8888/realms/online-shop
+
+
+  springdoc:
+    swagger-ui:
+      oauth:
+        client-id: online-shop-api
+        use-pkce-with-authorization-code-grant: true
+      persist-authorization: true
+
+server:
+  port: 8080
+
+
+keycloak:
+  server-url: http://localhost:8888
+  admin-realm: master
+  target-realm: online-shop
+  admin-client-id: admin-cli
+  admin-username: admin
+  admin-password: admin12345
+  default-role: register_user
